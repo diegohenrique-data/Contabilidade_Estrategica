@@ -1,0 +1,1 @@
+# Contabilidade-Estrat-gica.
