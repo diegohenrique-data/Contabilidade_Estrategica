@@ -1,0 +1,29 @@
+// Extraído automaticamente do(s) arquivo(s) .pbix deste repositório.
+// Fórmulas DAX (medidas, colunas e tabelas calculadas).
+
+// ################ Arquivo: projeto 2.pbix ################
+
+// ===== Medidas =====
+// Tabela: Clientes
+MedianaAltura =
+MEDIAN(Clientes[Altura])
+
+// Tabela: Clientes
+Q1ALTURA =
+PERCENTILE.INC(Clientes[Altura], 0.25)
+
+// Tabela: Clientes
+Q3ALTURA =
+PERCENTILE.INC(Clientes[Altura], 0.75)
+
+// Tabela: Clientes
+IQALTURA =
+[Q3ALTURA]-[Q1ALTURA]
+
+// Tabela: Clientes
+LIMITEINFERIORALTURA =
+[Q1ALTURA] - 1.5 * [IQALTURA]
+
+// Tabela: Clientes
+LIMITESUPERIORALTURA =
+[Q1ALTURA] - 1.5 * [Q3ALTURA]
